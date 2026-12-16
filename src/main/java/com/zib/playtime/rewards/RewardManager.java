@@ -70,7 +70,7 @@ public class RewardManager {
                 CommandManager cm = CommandManager.get();
 
                 CommandSender consoleSender = new CommandSender() {
-                    @Override public String getDisplayName() { return "Console"; }
+                    @Override public String getUsername() { return "Console"; }
                     @Override public UUID getUuid() { return new UUID(0, 0); }
                     @Override public void sendMessage(Message message) { logger.info("[ConsoleOutput]: " + message.toString()); }
                     @Override public boolean hasPermission(String p) { return true; }

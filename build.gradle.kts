@@ -4,15 +4,16 @@ plugins {
 }
 
 group = "com.zib"
-version = "1.3.0"
+version = "1.3.1"
 
 repositories {
     mavenCentral()
+    maven("https://maven.hytale.com/release")
+    maven("https://maven.hytale.com/pre-release")
 }
 
 dependencies {
-    // 1. Hytale Server API (Local File)
-    compileOnly(files("libs/hytale-server.jar"))
+    compileOnly("com.hypixel.hytale:Server:0.8.2")
 
     // 2. Database Drivers (HikariCP + MySQL + SQLite)
     implementation("com.zaxxer:HikariCP:5.1.0")

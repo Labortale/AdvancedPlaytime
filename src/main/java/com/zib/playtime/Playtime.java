@@ -59,7 +59,7 @@ public class Playtime extends JavaPlugin {
         this.getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, SessionListener::onQuit);
 
         // NEW: Schedule Reward Checker (Runs every 1 minute)
-        HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(() -> {
+        HytaleServer.get().getTaskScheduler().scheduleAtFixedRate(() -> {
             try {
                 rewardManager.checkRewards();
             } catch (Exception e) {

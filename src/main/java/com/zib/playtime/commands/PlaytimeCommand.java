@@ -33,10 +33,8 @@ public class PlaytimeCommand extends AbstractPlayerCommand {
         addUsageVariant(new DoubleArgCommand(name));
         addUsageVariant(new RemoveRewardCommand(name));
         addUsageVariant(new AdminRewardCommand(name));
+        requireNoPermission();
     }
-
-    @Override
-    protected boolean canGeneratePermission() { return false; }
 
     @Override
     protected void execute(CommandContext ctx, Store<EntityStore> store, Ref<EntityStore> ref,
@@ -134,9 +132,8 @@ public class PlaytimeCommand extends AbstractPlayerCommand {
         public ActionCommand(String name) {
             super(name);
             this.arg1 = withRequiredArg("action", "Action", ArgTypes.STRING);
+            requireNoPermission();
         }
-
-        @Override protected boolean canGeneratePermission() { return false; }
 
         @Override
         protected void execute(CommandContext ctx, Store<EntityStore> store, Ref<EntityStore> ref, PlayerRef player, World world) {
@@ -266,8 +263,8 @@ public class PlaytimeCommand extends AbstractPlayerCommand {
             super(name);
             this.arg1 = withRequiredArg("arg1", "First Argument", ArgTypes.STRING);
             this.arg2 = withRequiredArg("arg2", "Second Argument", ArgTypes.STRING);
+            requireNoPermission();
         }
-        @Override protected boolean canGeneratePermission() { return false; }
         @Override
         protected void execute(CommandContext ctx, Store<EntityStore> store, Ref<EntityStore> ref, PlayerRef player, World world) {
             String a1 = ctx.get(arg1);
@@ -307,8 +304,8 @@ public class PlaytimeCommand extends AbstractPlayerCommand {
             this.arg1 = withRequiredArg("admin", "Admin", ArgTypes.STRING);
             this.arg2 = withRequiredArg("action", "Remove Reward", ArgTypes.STRING);
             this.idArg = withRequiredArg("id", "Reward ID", ArgTypes.STRING);
+            requireNoPermission();
         }
-        @Override protected boolean canGeneratePermission() { return false; }
         @Override
         protected void execute(CommandContext ctx, Store<EntityStore> store, Ref<EntityStore> ref, PlayerRef player, World world) {
             if (!ctx.get(arg1).equalsIgnoreCase("admin")) return;
@@ -348,9 +345,8 @@ public class PlaytimeCommand extends AbstractPlayerCommand {
             this.periodArg = withRequiredArg("period", "Period", ArgTypes.STRING);
             this.timeArg = withRequiredArg("time", "Time", ArgTypes.STRING);
             this.commandArg = withRequiredArg("command", "Command", ArgTypes.STRING);
+            requireNoPermission();
         }
-
-        @Override protected boolean canGeneratePermission() { return false; }
 
         @Override
         protected void execute(CommandContext ctx, Store<EntityStore> store, Ref<EntityStore> ref, PlayerRef player, World world) {
