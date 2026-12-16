@@ -10,7 +10,7 @@
   ],
   "Website": "https://github.com/263ms/hytale-plugin-template",
   "Main": "com.zib.playtime.Playtime",
-  "ServerVersion": "0.8.2",
+  "ServerVersion": "0.8.x",
   "Dependencies": {},
   "OptionalDependencies": {},
   "DisabledByDefault": false,
